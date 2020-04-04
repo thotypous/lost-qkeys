@@ -11,14 +11,9 @@ def decode(m):
     return '{:0{}b}'.format(int(m, 16), nbits)[-nbits:]
 
 flag = b'_#__CTF-BR{_to0_m4ny_Info_LeakS_4_A_0n3_t1M3_p4d_}__'
-nbits = 8*len(flag)
 nbytes = len(flag)
+nbits = 8*nbytes
 num_shots = 16
-expanded_flag = decode(encode(bytes_to_long(flag)))
-
-nbits = 2
-nbytes = 1
-flag = b'\x02'
 expanded_flag = decode(encode(bytes_to_long(flag)))
 
 # In each connection

@@ -1,8 +1,7 @@
 import qiskit
 import os
 from Crypto.Util.number import bytes_to_long
-#from secrets import flag
-flag = b'\x02'
+from secrets import flag
 
 class IQuantumComputer:
     def __init__(self, nbits):
@@ -66,7 +65,6 @@ class RemoteQuantumComputer(IQuantumComputer):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.key = self.decode(self.encode(bytes_to_long(os.urandom(self.nbytes))))
-        self.key = '01'
         self.encoded_flag = self.string_to_bits(flag)
 
     def encrypt_flag(self, circ):
@@ -144,6 +142,5 @@ def main(nbits):
 
 if __name__=='__main__':
     nbits = 8*len(flag)
-    nbits = 2
     main(nbits=nbits)
 

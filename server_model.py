@@ -89,7 +89,7 @@ class RemoteQuantumComputer(IQuantumComputer):
         circ.measure(self.qbuffer, output)
 
         bk = qiskit.Aer.get_backend('qasm_simulator')
-        job = qiskit.execute(circ, bk, shots=16)
+        job = qiskit.execute(circ, bk, shots=1)
         res = job.result()
         res = res.get_counts(circ)
         self.res = [self.encode(int(k,2)) for k in res.keys()]
@@ -136,7 +136,6 @@ def connect(local, remote):
 def main(nbits):
     local = LocalQuantumComputer(nbits)
     remote = RemoteQuantumComputer(nbits)
-    connect(local, remote)
     connect(local, remote)
 
 

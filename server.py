@@ -10,29 +10,24 @@ def encode(m):
 def decode(m):
     return '{:0{}b}'.format(int(m, 16), nbits)[-nbits:]
 
-flag = b'_#__CTF-BR{_to0_m4ny_Info_LeakS_4_A_0n3_t1M3_p4d_}__'
+flag = b'_#__CTF-BR{_1s_th4t_HoW_u_1mPl3meNt_@_QUantUm_0ne_t1m3_paD_?/?}__'
 nbytes = len(flag)
 nbits = 8*nbytes
-num_shots = 16
+num_shots = 1
 expanded_flag = decode(encode(bytes_to_long(flag)))
 
 # In each connection
 key = decode(encode(bytes_to_long(os.urandom(nbytes))))
 
-for _ in range(2):
-    pwd = input('passwd:\n')
-    expanded_pwd = decode(pwd)
-    res = set()
-    for _ in range(num_shots):
-        shot = ''
-        for k, p, f in zip(key, expanded_pwd, expanded_flag):
-            if k==p:
-                # noise ?
-                shot += f
-            else:
-                shot += '1' if random.randint(0, 1) else '0'
-        res.add(shot[::-1]) # bit zero fica na direita
-
-    res = [encode(int(s,2)) for s in res]
-    print(', '.join(res))
+pwd = input('passwd:\n')
+expanded_pwd = decode(pwd)
+shot = ''
+for k, p, f in zip(key, expanded_pwd, expanded_flag):
+    if k==p:
+        # noise ?
+        shot += f
+    else:
+        shot += '1' if random.randint(0, 1) else '0'
+res = encode(int(shot[::-1],2))
+print(res)
 

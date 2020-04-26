@@ -6,30 +6,30 @@ def encode(m):
 def decode(m):
     return '{:0{}b}'.format(int(m, 16), nbits)[-nbits:]
 
+
+accum = []
+
 #send(0)
 #res = read()
-res = input('res = ')
-res = res.split(', ')
+while True:
+    res = input('res = ')
+    accum.append(res)
 
-nbytes = (max([len(e) for e in res])-1)//2 + 1
-nbits = nbytes*8
-print(nbytes, nbits)
+    nbytes = (max([len(e) for e in accum])-1)//2 + 1
+    nbits = nbytes*8
+    print(nbytes, nbits)
 
-r = ['{:0{}b}'.format(int(s, 16), nbits) for s in res]
+    r = ['{:0{}b}'.format(int(s, 16), nbits) for s in accum]
+    num_res = len(accum)
 
-out = ['0']*len(r[0])
-for entry in r[1:]:
-    for i,(a,b) in enumerate(zip(r[0],entry)):
-        if a!=b:
-            out[i] = '1'
+    counts = [0]*len(r[0])
+    for entry in r:
+        for i,a in enumerate(entry):
+            if a=='1':
+                counts[i] += 1
 
-new_key = encode(int(''.join(out)[::-1],2))
-print('new_key\n\n')
-print(new_key)
-#send(new_key)
-#flag = read()
-flag = input('flag = ')
-print(decode(flag))
-print(int(decode(flag),2))
-print(flag)
-print(long_to_bytes(int(decode(flag)[::-1],2)))
+    # prob is 0.75
+    out = ['0' if c < 0.5*num_res else '1' for c in counts]
+    flag = ''.join(out)
+
+    print(long_to_bytes(int(flag[::-1],2)))

@@ -9,8 +9,6 @@ def decode(m):
 
 accum = []
 
-#send(0)
-#res = read()
 while True:
     res = input('res = ')
     accum.append(res)

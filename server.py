@@ -10,7 +10,7 @@ def encode(m):
 def decode(m):
     return '{:0{}b}'.format(int(m, 16), nbits)[-nbits:]
 
-flag = b'_#__CTF-BR{_1s_th4t_HoW_u_1mPl3meNt_@_QUantUm_0ne_t1m3_paD_?/?}__'
+flag = b'_#__CTF-BR{_1s_th4t_HoW_u_1mPl3meNt_@_QUantUm_0ne_t1m3_paD_???}__'
 nbytes = len(flag)
 nbits = 8*nbytes
 num_shots = 1

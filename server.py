@@ -1,3 +1,4 @@
+#!/usr/bin/python3 -u
 import os
 from Crypto.Util.number import bytes_to_long
 import random

@@ -21,14 +21,17 @@ expanded_flag = decode(encode(bytes_to_long(flag)))
 key = decode(encode(bytes_to_long(os.urandom(nbytes))))
 
 pwd = input('passwd:\n')
-expanded_pwd = decode(pwd)
-shot = ''
-for k, p, f in zip(key, expanded_pwd, expanded_flag):
-    if k==p:
-        # noise ?
-        shot += f
-    else:
-        shot += '1' if random.randint(0, 1) else '0'
-res = encode(int(shot[::-1],2))
-print(res)
+try:
+	expanded_pwd = decode(pwd)
+	shot = ''
+	for k, p, f in zip(key, expanded_pwd, expanded_flag):
+		if k==p:
+	        	# noise?
+		        shot += f
+		else:
+			shot += '1' if random.randint(0, 1) else '0'
+			res = encode(int(shot[::-1],2))
+	print(res)
 
+except:
+	pass

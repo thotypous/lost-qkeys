@@ -91,6 +91,8 @@ class RemoteQuantumComputer(IQuantumComputer):
         bk = qiskit.Aer.get_backend('qasm_simulator')
         job = qiskit.execute(circ, bk, shots=1)
         res = job.result()
+        if not res.success:
+            raise MemoryError('You should use a real quantum computer...')
         res = res.get_counts(circ)
         self.res = [self.encode(int(k,2)) for k in res.keys()]
 
